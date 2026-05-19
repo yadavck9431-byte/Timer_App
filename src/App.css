@@ -1,0 +1,30 @@
+/* Old-school arcade / CRT retro style (condensed) */
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;
+  background:#070707;
+  background-image:radial-gradient(#2b1600 1px,transparent 1px);
+  background-size:5px 5px;
+  font:700 16px/1 'Courier New',monospace;
+  color:#ffb76b;
+  display:flex;align-items:center;justify-content:center;
+}
+.app{width:100%;max-width:980px;padding:28px 18px;display:flex;flex-direction:column;align-items:center;gap:20px}
+.app>h1{color:#ff9b33;font-size:clamp(26px,5vw,44px);text-transform:uppercase;letter-spacing:6px;text-shadow:4px 4px 0 #3d1f00}
+.insights{width:100%;display:grid;place-items:center;gap:18px}
+.card{width:100%;max-width:520px;background:#151515;border-style:solid;border-width:6px;border-color:#ffb366 #ffb366 #7a3f05 #7a3f05;padding:6px;border-radius:6px;box-shadow:8px 8px 0 rgba(0,0,0,.45)}
+.card h1{background:#ff9900;color:#000;padding:10px;font-size:18px;margin:0 0 14px;border-bottom:4px solid #7a3f05;text-transform:uppercase}
+.time{font-size:clamp(2rem,4.5vw,3.6rem);background:#000;color:#ffc88f;margin:0 12px 16px;padding:14px 10px;border:6px solid;border-color:#000 #000 #2b1600 #2b1600;letter-spacing:2px;text-shadow:0 0 8px #ff8f33;white-space:nowrap}
+.buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:0 12px;margin-bottom:12px}
+button{background:#c55a00;color:#000;font-weight:700;padding:10px 16px;min-width:88px;border:6px solid;border-color:#ffb366 #ffb366 #5b2f00 #5b2f00;cursor:pointer;text-transform:uppercase;letter-spacing:1px}
+button:hover{background:#dd6e00}
+button:active{border-color:#5b2f00 #5b2f00 #ffb366 #ffb366;padding:12px 14px 8px 18px}
+button:disabled{background:#222;color:#5d5d5d;border-color:#444 #444 #111 #111;cursor:not-allowed}
+input{width:calc(100% - 24px);margin:0 12px 14px;padding:12px;background:#000;color:#ff9b33;border:4px solid;border-color:#000 #000 #2b1600 #2b1600;text-align:center;outline:none}
+input:focus{box-shadow:inset 0 0 8px rgba(255,140,50,.12);border-color:#ff9b33}
+/* subtle CRT scanlines */
+.app::after{content:'';position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(0,0,0,.03) 0 1px,transparent 1px 3px)}
+@media(max-width:640px){.buttons{flex-direction:column}button{width:100%}}
+
